@@ -15,6 +15,9 @@
 * useCommandManager (React Hook)
 > Provides a React-friendly interface specifically for interacting with the CommandInvoker. It helps UI components manage the state related to direct command execution (like tracking pending commands in the invoker's queue, knowing if execution is in progress, and seeing the last result), separate from the CommandService's approval workflow.
 
+![mermaid-diagram-2025-04-09-055157](https://github.com/user-attachments/assets/b3c4da76-feed-4707-8be6-bfbe54c75538)
+
+
 # Creating more Commands
 
 ## STEP 1: CREATE COMMAND
