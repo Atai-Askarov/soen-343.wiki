@@ -26,10 +26,7 @@ export class Command {
 ## Command Invoker
 This class takes care of executing commands in the list of commands. Each invoker stores the commands that were added to the command Queue. For instance, an `Organizer` can send modification requests for an Event. They are added to the commandInvoker's queue for that specific event to be executed when the `Designated Executive` approves them.
 
-```
-/**
- * CommandInvoker - Manages command execution flow
- */
+```js
 export class CommandInvoker {
   constructor() {
     this.commandQueue = [];
@@ -76,7 +73,6 @@ export class CommandInvoker {
       const result = await command.undo();
       return { success: true, result };
     } catch (error) {
-      // Put it back if undo fails
       this.executedCommands.push(command);
       return { success: false, error };
     }
