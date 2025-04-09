@@ -17,7 +17,7 @@
 
 # Creating more Commands
 
-##STEP 1: CREATE COMMAND
+## STEP 1: CREATE COMMAND
 
 When creating more commands the first thing to do is to create a new file at `src/components/Command/DeleteEventCommand.js`
 
