@@ -3,22 +3,27 @@
 ### Command Interface
 Defines the structure of all commands. The interface aspect is implemented by enforcing all methods to throw an error if called directly.
 ```js
-
 export class Command {
-  constructor(description) {
+  constructor(type, description) {
+    this.type = type;
     this.description = description;
+    this.timestamp = new Date();
+    this.status = 'pending'; // pending, approved, rejected
+    this.id = Date.now().toString() + Math.random().toString(36).substr(2, 5);
   }
   
   execute() {
     throw new Error("Execute method must be implemented by concrete commands");
   }
   
-  undo() {
-    throw new Error("Optional: Implement undo functionality");
-  }
-  
-  getDescription() {
-    return this.description;
+  getDetails() {
+    return {
+      id: this.id,
+      type: this.type,
+      description: this.description,
+      timestamp: this.timestamp,
+      status: this.status
+    };
   }
 }
 ```
